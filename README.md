@@ -1,66 +1,47 @@
-# Premier League 2025–26 analysis
+# Premier League 2025–26 Dashboard
 
-A free interactive dashboard for exploring the completed 2025/26 Premier League season. It is built with Python, Streamlit, pandas, and Plotly, so you can run it locally in VS Code or deploy it on Streamlit Community Cloud.
+I started this project as a college project about Premier League data analysis, then came back to it to explore the 2025–26 season. I built this interactive dashboard with Python, Streamlit, pandas, and Plotly. It brings match results, team metrics, and player statistics together so fans can explore the season and compare clubs and players.
 
-## Get the match data
+## What’s inside
 
-The match, player, and team match-stat CSVs are included in `data/`. The dashboard reads these project datasets directly; it has no upload control or external runtime data fetch. The league table is derived from final scores (3 points for a win, 1 for a draw); betting odds in the source match file are not used.
+- Final league table and club points chart
+- Club explorer with match results, form, and points progression
+- League overview with outcomes, goals scored by every club, match statistics, and season records
+- Player comparisons with selectable stats and a league-percentile radar chart
+- Team comparisons using relevant team metrics such as possession, expected goals, shots, chances, passing accuracy, and defensive actions
+- Team and player leaderboards for stats including goals, assists, xG, xA, chances created, and big chances missed
 
+## Run it locally
 
-## Run in VS Code
+You’ll need Python 3.10 or newer. In VS Code, open this project folder, then use **Terminal → New Terminal**:
 
-1. Open this folder in VS Code and install the **Python** extension if prompted.
-2. Open **Terminal → New Terminal** and create an environment:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-   ```bash
-   python3 -m venv .venv
-   ```
+For Windows PowerShell, activate the environment with:
 
-3. Activate it:
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-   ```bash
-   source .venv/bin/activate
-   ```
+Streamlit will print a local URL, usually `http://localhost:8501`, and open the dashboard in your browser. Keep the terminal running while you use it; press `Ctrl+C` to stop the app.
 
-   On Windows PowerShell use `.venv\\Scripts\\Activate.ps1`.
+## Deploy with Streamlit Community Cloud
 
-4. Install the packages:
+The app is designed to run on Streamlit Community Cloud’s free tier. Push the repository to GitHub with `app.py`, `requirements.txt`, and the CSV files in `data/`. In [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), create an app, select your repository and branch, and set the app file to `app.py`.
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+The app reads the included CSVs locally at runtime; it does not require an API key or paid service. A public GitHub repository makes its code and bundled data publicly downloadable, so review the data-use notes below before publishing or deploying it.
 
-5. Start the dashboard:
+## Data sources and credits
 
-   ```bash
-   python -m streamlit run app.py
-   ```
+- Match results and match-level statistics come from [Football-Data.co.uk](https://www.football-data.co.uk/englandm.php).
+- Player season totals and team match events come from [Premier-League-Stats](https://github.com/imadeddine-belkat/Premier-League-Stats) by imadeddine-belkat. The repository describes its data as based on Premier League / PulseLive feeds. It is an unofficial dataset and is not endorsed by the Premier League.
+- The dashboard uses [Streamlit](https://streamlit.io/) for the app and [Plotly](https://plotly.com/python/) for interactive charts.
 
-Streamlit opens the dashboard in your browser, usually at `http://localhost:8501`. Keep the terminal open while using it; press `Ctrl+C` there to stop the app.
+Please retain these credits. Football-Data.co.uk describes its free data as intended for personal or academic research; the player-data repository describes educational and analytical use. I’m sharing this as a non-commercial academic project, not an official Premier League product. Check the source terms and obtain any additional rights needed before commercial use or redistribution beyond those terms.
 
-## Deploy for free
-
-Streamlit Community Cloud currently offers free app hosting. Push this project, including all three CSVs in `data/`, to a GitHub repository. Then create an app in [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), selecting that repository, branch, and `app.py`. The repository and its data files will be public if you use a public GitHub repository.
-
-## What you can explore
-
-- Final league table and points chart
-- Club explorer with cumulative points, W/D/L record, and match results
-- League outcome, goals scored by all 20 clubs, match statistics, and season records
-- Player vs player comparison with raw stats and a radar chart using league percentiles
-- Team vs team comparison in a statistical table
-- Team and player leaderboards for goals, assists, key passes, xG, xA, possession, big chances missed, tackles, and more
-
-## Data credits
-
-- Match results and match-level statistics: [Football-Data.co.uk](https://www.football-data.co.uk/englandm.php).
-- Player season totals and team match events: [Premier-League-Stats by imadeddine-belkat](https://github.com/imadeddine-belkat/Premier-League-Stats), based on Premier League / PulseLive feeds. This is an unofficial dataset, not endorsed by the Premier League.
-- Charting and app tools: Streamlit and Plotly, both free to use.
-
-The data sources are free to download, but their use terms are limited: the player-data repository describes educational/analytical use, and Football-Data.co.uk says its free CSV data are intended for personal or academic research, not commercial products. Keep the on-page credits and use this as a non-commercial academic showcase unless you obtain broader rights. Public social sharing for the college project is fine only within those terms; do not monetize it or present it as an official Premier League product.
-
-The player season file does not contain player big-chance-missed totals. The app provides that leaderboard for teams, using team match-event statistics, rather than estimating player values.
-
-No paid logo or player-photo service is used. Club marks and player headshots are not included because reuse rights and reliable free hosting terms are unclear; the app uses names and club labels instead.
-
-Retired 2020–21 experiments remain on this computer for reference, but `.gitignore` excludes their code and datasets from the clean GitHub project.
+Some player metrics, including big chances missed, are not provided in the player dataset, so that leaderboard is available only for teams where team match-event data supports it. Club logos and player photos are not included because their reuse rights are unclear.
